@@ -29,8 +29,11 @@
 #' \code{\link{centroid.sign}} \code{\link{centroid.buckets}}
 #' @export
 ac.ranking <- function(R, order, ...) {
-  if (length(order) != ncol(R)) stop("The length of the order vector must equal the number of assets")
   nassets <- ncol(R)
+  if (length(order) != nassets) stop("The length of the order vector must equal the number of assets")
+  if (!is.numeric(order) || !setequal(order, seq_len(nassets))) {
+    stop("The order vector must be a permutation of the asset column indices")
+  }
   if (hasArg(max.value)) {
     max.value <- match.call(expand.dots = TRUE)$max.value
   } else {

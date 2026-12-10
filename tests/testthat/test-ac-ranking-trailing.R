@@ -179,3 +179,12 @@ test_that("trailingFUN stops when FUN is NULL", {
     regexp = "you must supply a function"
   )
 })
+
+test_that("ac.ranking requires each asset index exactly once", {
+  R <- matrix(seq_len(12) / 100, ncol = 3)
+  expect_error(ac.ranking(R, order = c(1, 1, 3)), "permutation")
+  expect_error(ac.ranking(R, order = c(1, 2, 4)), "permutation")
+  expect_error(ac.ranking(R, order = c(1, 1.5, 3)), "permutation")
+  expect_error(ac.ranking(R, order = c(1, NA_real_, 3)), "permutation")
+  expect_identical(order(ac.ranking(R, order = c(3, 1, 2))), c(3L, 1L, 2L))
+})
